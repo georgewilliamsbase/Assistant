@@ -28,20 +28,27 @@ llm = Llama(
     verbose=False  # Отключает тонну логов от llama.cpp в консоли
 )
 
-# Настройка синтезатора речи (TTS)
-engine = pyttsx3.init()
-voices = engine.getProperty('voices')
-# Попытка установить русский голос (опционально)
-for voice in voices:
-    if "russian" in voice.name.lower() or "ru" in voice.id.lower():
-        engine.setProperty('voice', voice.id)
-        break
-
 
 def speak(text: str):
-    """Озвучивание текста через динамики"""
-    engine.say(text)
-    engine.runAndWait()
+    """Озвучивание текста через динамики с переинициализацией движка"""
+    try:
+        # Инициализируем движок локально внутри функции для изоляции потока звука
+        engine = pyttsx3.init()
+        voices = engine.getProperty('voices')
+
+        # Настройка русского голоса
+        for voice in voices:
+            if "russian" in voice.name.lower() or "ru" in voice.id.lower():
+                engine.setProperty('voice', voice.id)
+                break
+
+        engine.say(text)
+        engine.runAndWait()
+
+        # Безопасно очищаем движок после завершения речи
+        del engine
+    except Exception as e:
+        print(f"[TTS Ошибка] Не удалось озвучить: {e}")
 
 
 def listen() -> str:
