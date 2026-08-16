@@ -5,7 +5,6 @@ import speech_recognition as sr
 import pyttsx3
 from llama_cpp import Llama
 
-### НЕ ЗАБЫТЬ: Вынести функции в отдельный класс/файл, привести структуру проекта в порядок
 
 #   === НАСТРОЙКИ КОНФИГУРАЦИИ ===
 MODEL_PATH = "models/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
